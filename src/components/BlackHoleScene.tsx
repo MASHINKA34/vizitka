@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BlackHole } from './BlackHole';
+import { GravityField } from './GravityField';
 
 export function BlackHoleScene() {
   const [rotation, setRotation] = useState(-22);
@@ -29,7 +29,7 @@ export function BlackHoleScene() {
         <span>V / 01</span>
         <span>За горизонтом событий</span>
       </div>
-      <BlackHole rotation={rotation} />
+      <GravityField rotation={rotation} isActive={isActive} />
       <div className="art-bottom">
         <span aria-hidden="true">Frontend</span>
         <input
