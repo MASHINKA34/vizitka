@@ -20,6 +20,7 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
+  experience?: string;
   image: string;
   imagePosition?: string;
   description: string;
@@ -32,6 +33,7 @@ export const team: readonly TeamMember[] = [
     id: 'alexander',
     name: 'Александр',
     role: 'Full-stack Developer',
+    experience: '2+ года опыта',
     image: `${import.meta.env.BASE_URL}alexander.jpg`,
     imagePosition: 'center bottom',
     description:
@@ -57,11 +59,22 @@ export const team: readonly TeamMember[] = [
   {
     id: 'pavel',
     name: 'Павел',
-    role: 'Backend Developer',
+    role: 'Rust / Backend Developer',
     image: `${import.meta.env.BASE_URL}pavel.jpg`,
     description:
-      'Отвечаю за то, что под капотом: архитектуру, данные и бизнес-логику. Строю серверные системы с фокусом на производительность и безопасность.',
-    skills: ['Rust', 'Python', 'PostgreSQL', 'Docker'],
+      'Разрабатываю бэкенд на Rust и интерфейсы на React и TypeScript. Работаю с платёжными интеграциями Solana и Bitcoin, потоками рыночных данных и системным программированием. Проектирую API, схемы PostgreSQL и развёртывание в Docker. Проверяю корректность тестами, измеряю задержки и собираю метрики сервисов.',
+    skills: [
+      'Rust / Tokio',
+      'Actix-web / Axum',
+      'SeaORM / PostgreSQL',
+      'React / TypeScript',
+      'Python',
+      'Docker',
+      'Prometheus / Grafana',
+      'Solana / Bitcoin',
+      'wgpu / WGSL',
+      'testcontainers',
+    ],
     links: [
       { platform: 'github', label: '@Enuro', href: 'https://github.com/Enuro' },
       { platform: 'telegram', label: '@EnuroV', href: 'https://t.me/EnuroV' },
@@ -86,6 +99,22 @@ export const projects: readonly Project[] = [
     description:
       'Каталог, корзина, избранное и личный кабинет. Оформление заказов с доставкой СДЭК и оплатой через CDEK Pay, управление товарами и остатками для нескольких организаций.',
     stack: ['React', 'TypeScript', 'Rust', 'PostgreSQL'],
+  },
+  {
+    id: 'singularity',
+    title: 'Singularity - приём криптоплатежей',
+    category: 'Платёжные интеграции / Rust',
+    description:
+      'Приём платежей в Solana и Bitcoin без хранения приватных ключей пользователей. Отслеживание транзакций, подтверждений и реорганизаций цепочки, разделение данных клиентов и подписанные вебхуки с очередью доставки. Интеграционные тесты через testcontainers.',
+    stack: ['Rust', 'Tokio', 'Actix-web', 'SeaORM', 'PostgreSQL'],
+  },
+  {
+    id: 'mercury',
+    title: 'mercury - потоки рыночных данных',
+    category: 'Pet-проект / Rust',
+    description:
+      'Получение биржевых данных по WebSocket, построение книг заявок в памяти и передача обновлений через кольцевой буфер без блокировок. Отдельное измерение задержек вычислений и очередей, перцентили p50, p99 и p99.9, метрики Prometheus.',
+    stack: ['Rust', 'WebSocket', 'HdrHistogram', 'Prometheus'],
   },
   {
     id: 'securechat',
@@ -143,6 +172,30 @@ export const projects: readonly Project[] = [
       'Плагин для Paper с объёмными головными уборами, меню выбора и сохранением настроек игрока. Встроенная раздача ресурспака, управление правами и собственные модели с текстурами.',
     stack: ['Java', 'Paper API', 'Maven', 'Aseprite'],
   },
+  {
+    id: 'infinitevoid',
+    title: 'InfiniteVoid - 3D-движок',
+    category: 'Учебный проект / Rust',
+    description:
+      'Игровой движок с нуля: рендеринг через wgpu, собственные шейдеры WGSL, система сущностей и компонентов, физика и игровой цикл с фиксированным шагом времени.',
+    stack: ['Rust', 'wgpu', 'WGSL', 'ECS'],
+  },
+  {
+    id: 'pocker',
+    title: 'pocker - платформа мини-приложений',
+    category: 'Telegram / VK / Backend',
+    description:
+      'Rust-бэкенд для мини-приложений в Telegram и VK. Раздельные окружения разработки и эксплуатации, локальный и удалённый запуск через Docker Compose, скрипты развёртывания.',
+    stack: ['Rust', 'Docker', 'Docker Compose'],
+  },
+  {
+    id: 'rust-monitoring',
+    title: 'rust_monitoring - мониторинг системы',
+    category: 'Терминальная утилита / Rust',
+    description:
+      'Мониторинг процессора, видеокарты и оперативной памяти в реальном времени. Терминальный интерфейс на ratatui, системные показатели через sysinfo и данные GPU через NVML.',
+    stack: ['Rust', 'ratatui', 'sysinfo', 'NVML'],
+  },
 ];
 
 export const services = [
@@ -192,12 +245,13 @@ export const technologies = [
     title: 'Backend',
     description: 'Логика, данные и надёжность системы.',
     items: [
-      'Rust / Actix-web',
+      'Rust / Tokio / Actix-web / Axum',
       'Python / FastAPI',
       'Node.js / Express / NestJS',
       'PostgreSQL / MySQL',
       'MongoDB',
       'Redis',
+      'SeaORM',
       'REST API / WebSocket',
     ],
   },
@@ -212,6 +266,8 @@ export const technologies = [
       'Vercel / Netlify',
       'Linux / VPS',
       'CI/CD',
+      'Prometheus / Grafana',
+      'testcontainers',
       'Figma / Design Systems',
     ],
   },

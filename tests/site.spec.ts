@@ -12,7 +12,7 @@ test('контент, фотографии и контакты загружаю�
   await expect(page.locator('main > section')).toHaveCount(6);
   await expect(page.locator('.team-member')).toHaveCount(2);
   await expect(page.locator('.contact-person')).toHaveCount(2);
-  await expect(page.locator('.project')).toHaveCount(8);
+  await expect(page.locator('.project')).toHaveCount(13);
   await expect(page.locator('.service')).toHaveCount(3);
   await expect(page.locator('.availability')).toHaveText('Ждём проекты');
   await expect(page.locator('.hero-topline .eyebrow')).toHaveText('К - Команда');

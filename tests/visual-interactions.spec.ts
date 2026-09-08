@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { createHash } from 'node:crypto';
 
 function contrast(first: string, second: string) {
   const luminance = (color: string) => {
@@ -88,18 +89,20 @@ test('звёзды анимируются и реагируют на измен�
   await page.goto('/');
   const canvas = page.locator('.cosmic-background canvas');
   await expect(canvas).toBeVisible();
-  const initial = await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+  const frame = async () =>
+    createHash('sha256')
+      .update(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL()))
+      .digest('hex');
+  const initial = await frame();
   await page.clock.runFor(800);
-  expect(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())).toBe(initial);
+  expect(await frame()).toBe(initial);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.runFor(1600);
-  expect(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())).not.toBe(
-    initial,
-  );
+  expect(await frame()).not.toBe(initial);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const paused = await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+  await expect.poll(frame).toBe(initial);
   await page.clock.runFor(1000);
-  expect(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())).toBe(paused);
+  expect(await frame()).toBe(initial);
   await page.setViewportSize({ width: 390, height: 844 });
   const dimensions = await canvas.evaluate((element) => element.getBoundingClientRect().toJSON());
   expect(dimensions.width).toBe(390);

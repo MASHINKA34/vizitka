@@ -29,7 +29,7 @@ export function Team() {
               <div>
                 <span className="member-role">{member.role}</span>
                 <h3>{member.name}</h3>
-                <p className="member-experience">2+ года опыта</p>
+                {member.experience && <p className="member-experience">{member.experience}</p>}
                 <SocialLinks member={member} />
               </div>
             </div>
