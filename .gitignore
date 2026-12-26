@@ -18,6 +18,7 @@ playwright-report
 !.vscode/extensions.json
 .idea
 .claude/
+/_agent/
 .DS_Store
 *.suo
 *.ntvs*

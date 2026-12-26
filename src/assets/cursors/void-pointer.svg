@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <path d="M10 17V6a2 2 0 0 1 4 0v8c0-3 4-3 4 0v1c0-3 4-3 4 0v2c0-3 4-3 4 0v5c0 4-3 7-7 7h-4c-3 0-5-2-7-5l-4-5c-1-2 1-4 3-2l3 3Z" fill="#ddc5ff" stroke="#160c22" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M10 17V6a2 2 0 0 1 4 0v8c0-3 4-3 4 0v1c0-3 4-3 4 0v2c0-3 4-3 4 0v5c0 4-3 7-7 7h-4c-3 0-5-2-7-5l-4-5c-1-2 1-4 3-2l3 3Z" fill="#ddc5ff" stroke="#fff7ff" stroke-linejoin="round"/>
-  <path d="M23 3v6m-3-3h6" stroke="#160c22" stroke-width="3" stroke-linecap="round"/>
-  <path d="M23 3v6m-3-3h6" stroke="#bb96f5" stroke-width="1.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="hand" x2=".28" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".58" stop-color="#efe7ff"/>
+      <stop offset="1" stop-color="#b68af7"/>
+    </linearGradient>
+    <path id="shape" d="M10 19V6a2 2 0 0 1 4 0v7.5a2 2 0 0 1 4 0V15a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3.5c0 3.8-2.1 5.2-3.1 7.5H13c-.9-1.6-2-2.7-3.6-4.1L5 19.5c-1.9-2 .2-4.7 2.5-3Z"/>
+  </defs>
+  <use href="#shape" fill="#171121" stroke="#171121" stroke-width="3.6"/>
+  <use href="#shape" fill="url(#hand)" stroke="#fffaff" stroke-width="1.1"/>
+  <path d="m18.5 18 .9 2.7L22 22l-2.6.9-.9 2.6-1-2.6-2.5-1 2.5-1.2Z" fill="#8351da"/>
 </svg>

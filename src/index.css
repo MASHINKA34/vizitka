@@ -360,7 +360,8 @@ img {
 .black-hole {
   display: block;
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
+  pointer-events: none;
 }
 .gravity-field {
   position: relative;
@@ -372,6 +373,36 @@ img {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
+  --matter: #ff9d38;
+  --hot: #ffeab2;
+}
+.gravity-field[data-event='planet'] .gravity-effects {
+  --matter: #44d5bb;
+  --hot: #d3fff2;
+}
+.gravity-field[data-event='comet'] .gravity-effects {
+  --matter: #68e2ff;
+  --hot: #d6faff;
+}
+.gravity-field[data-event='comet'] .gravity-wake {
+  stroke-width: 5;
+}
+.gravity-field:not([data-event='comet']) .comet-filaments {
+  display: none;
+}
+.comet-filaments use {
+  transform-origin: var(--comet-head);
+  transform: rotate(6deg);
+}
+.comet-filaments use + use {
+  transform: rotate(-6deg);
+}
+.gravity-flare,
+.gravity-dust {
+  mix-blend-mode: screen;
+}
+.gravity-dust > use:not([transform]) {
+  display: none;
 }
 .gravity-horizon,
 .gravity-body,
@@ -476,14 +507,48 @@ img {
 .horizon-pulse {
   animation: horizon-breathe 6s ease-in-out infinite alternate;
 }
+.horizon-light {
+  mix-blend-mode: screen;
+}
+.horizon-current {
+  transform-origin: 250px 230px;
+  animation: horizon-rotation 10s linear infinite;
+}
+.horizon-echo {
+  animation-duration: 17s;
+  animation-delay: -6s;
+  opacity: 0.53;
+  scale: 1.015;
+}
+@keyframes horizon-rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.accretion-gas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .accretion-gas {
+    display: none;
+  }
+}
 .accretion-flow {
   animation: accretion-orbit 5s linear infinite;
 }
 .infall-particle {
   animation: gravitational-infall 6s linear infinite;
 }
-.black-hole-scene[data-active='false'] :is(.horizon-pulse, .accretion-flow, .infall-particle) {
+.black-hole-scene[data-active='false']
+  :is(.horizon-pulse, .horizon-current, .accretion-flow, .infall-particle) {
   animation-play-state: paused;
+}
+@media (forced-colors: active) {
+  .black-hole-scene :is(.horizon-pulse, .horizon-current, .accretion-flow, .infall-particle) {
+    animation: none;
+  }
 }
 @keyframes horizon-breathe {
   from {

@@ -1,16 +1,31 @@
 import { useId } from 'react';
 import cursorImage from '../assets/cursors/void-default.svg';
+import ocean from '../assets/gravity/ocean.webp';
+import sun from '../assets/gravity/sun.webp';
+import { gravityImage } from '../gravityLog';
+import { DUST_COUNT } from '../gravityMotion';
 import { useBlackHoleGravity } from '../hooks/useBlackHoleGravity';
 import { BlackHole } from './BlackHole';
 
 export function GravityField({ rotation, isActive }: { rotation: number; isActive: boolean }) {
   const id = useId().replace(/:/g, '');
-  const { fieldRef, svgRef, cursorRef, cursorTrailRef, horizonRef, bodyRef, trailRef, flareRef } =
-    useBlackHoleGravity(isActive);
+  const {
+    fieldRef,
+    flowRef,
+    svgRef,
+    cursorRef,
+    cursorTrailRef,
+    horizonRef,
+    bodyRef,
+    dustRef,
+    trailRef,
+    gradientRef,
+    flareRef,
+  } = useBlackHoleGravity(isActive);
 
   return (
     <div className="gravity-field" ref={fieldRef}>
-      <BlackHole rotation={rotation} />
+      <BlackHole rotation={rotation} flowRef={flowRef} />
       <svg
         className="gravity-effects"
         viewBox="0 0 500 460"
@@ -19,37 +34,32 @@ export function GravityField({ rotation, isActive }: { rotation: number; isActiv
         ref={svgRef}
       >
         <defs>
-          <mask
-            id={`${id}-horizon`}
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="500"
-            height="460"
-          >
-            <path d="M0 0h500v460H0z" fill="white" />
-            <circle cx="250" cy="230" r="106" fill="black" />
-          </mask>
-          <radialGradient id={`${id}-sun`} cx="0.32" cy="0.3" r="0.72">
-            <stop stopColor="#fffbe4" />
-            <stop offset="0.4" stopColor="#ffe3a0" />
-            <stop offset="0.78" stopColor="#ffb457" />
-            <stop offset="1" stopColor="#dc6239" />
-          </radialGradient>
-          <radialGradient id={`${id}-corona`}>
-            <stop offset="0.45" stopColor="#ffcb74" stopOpacity="0.65" />
-            <stop offset="1" stopColor="#ffa64d" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={`${id}-planet`} cx="0.28" cy="0.25" r="0.8">
-            <stop stopColor="#dfedff" />
-            <stop offset="0.4" stopColor="#92baf2" />
-            <stop offset="0.75" stopColor="#6666bb" />
-            <stop offset="1" stopColor="#30224f" />
-          </radialGradient>
-          <linearGradient id={`${id}-comet`}>
-            <stop stopColor="#efe3ff" />
-            <stop offset="1" stopColor="#a179e4" stopOpacity="0" />
+          <clipPath id={`${id}-horizon`}>
+            <path
+              clipRule="evenodd"
+              d="M0 0h500v460H0z M144 230a106 106 0 1 0 212 0a106 106 0 1 0-212 0Z"
+            />
+          </clipPath>
+          <linearGradient id={`${id}-tail`} ref={gradientRef} gradientUnits="userSpaceOnUse">
+            <stop stopColor="var(--hot)" />
+            <stop offset="0.43" stopColor="var(--matter)" stopOpacity="0.52" />
+            <stop offset="1" stopColor="var(--matter)" stopOpacity="0" />
           </linearGradient>
+          <linearGradient id={`${id}-impact`} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="var(--matter)" stopOpacity="0" />
+            <stop offset="0.5" stopColor="var(--hot)" />
+            <stop offset="1" stopColor="var(--matter)" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id={`${id}-light`}>
+            <stop stopColor="var(--hot)" />
+            <stop offset="0.32" stopColor="var(--matter)" stopOpacity="0.5" />
+            <stop offset="1" stopColor="var(--matter)" stopOpacity="0" />
+          </radialGradient>
+          <g id={`${id}-spark`}>
+            <circle r="4.4" fill={`url(#${id}-light)`} opacity="0.44" />
+            <path d="M-2.6 0H0" stroke="var(--matter)" strokeWidth="0.72" strokeLinecap="round" />
+            <circle r="1" fill="currentColor" />
+          </g>
           <filter id={`${id}-bloom`} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="2.5" />
           </filter>
@@ -59,59 +69,41 @@ export function GravityField({ rotation, isActive }: { rotation: number; isActiv
           ref={horizonRef}
           cx="250"
           cy="230"
-          r="110"
+          r="107"
           stroke="#d5b4ff"
           strokeWidth="5"
           filter={`url(#${id}-bloom)`}
         />
-        <g mask={`url(#${id}-horizon)`}>
-          <path
-            className="gravity-body-trail"
-            ref={trailRef}
+        <g clipPath={`url(#${id}-horizon)`}>
+          <g
+            className="gravity-wake"
+            stroke={`url(#${id}-tail)`}
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
+          >
+            <path className="gravity-body-trail" id={`${id}-wake`} ref={trailRef} />
+            <use href={`#${id}-wake`} strokeWidth="13" opacity="0.3" />
+            <g className="comet-filaments" strokeWidth="1.1" opacity="0.76">
+              <use href={`#${id}-wake`} />
+              <use href={`#${id}-wake`} />
+            </g>
+          </g>
+          <g className="gravity-dust" ref={dustRef} transform="translate(250 230)">
+            {Array.from({ length: DUST_COUNT }, (_, index) => (
+              <use key={index} href={`#${id}-spark`} />
+            ))}
+          </g>
           <g className="gravity-body" ref={bodyRef}>
             <g className="cosmic-sun">
-              <circle r="35" fill={`url(#${id}-corona)`} />
-              <circle r="18" fill={`url(#${id}-sun)`} />
-              <path
-                d="M-13-6q10-10 21 0M-8 8q8 5 16-1"
-                stroke="#fff0bd"
-                strokeOpacity="0.45"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-              <circle r="22" stroke="#ffcf85" strokeOpacity="0.3" strokeDasharray="8 12 2 9" />
+              <image {...gravityImage('sun', sun)} x="-42" y="-42" width="84" height="84" />
             </g>
             <g className="cosmic-planet">
-              <ellipse
-                rx="31"
-                ry="8"
-                transform="rotate(-28)"
-                stroke="#c9b9fa"
-                strokeWidth="3"
-                strokeOpacity="0.5"
-              />
-              <circle r="16" fill={`url(#${id}-planet)`} />
-              <path
-                d="M-13-4q14 6 27-1M-11 7q10 3 23-1"
-                stroke="#d4d4ff"
-                strokeOpacity="0.25"
-                strokeWidth="2"
-              />
-              <path
-                d="M-31 0a31 8 0 0 0 62 0"
-                transform="rotate(-28)"
-                stroke="#e2d4ff"
-                strokeWidth="2"
-                strokeOpacity="0.85"
-              />
+              <image {...gravityImage('planet', ocean)} x="-37" y="-37" width="74" height="74" />
             </g>
             <g className="cosmic-comet">
-              <path d="M-7 0Q22-15 55 0Q22 12-7 0Z" fill={`url(#${id}-comet)`} />
-              <circle r="8" fill="#c5aff0" filter={`url(#${id}-bloom)`} />
-              <circle r="4" fill="#fff5ff" />
+              <circle r="24" fill={`url(#${id}-light)`} />
+              <circle r="7" fill="#adebff" />
+              <circle cx="1" cy="-1" r="5.5" fill="#fcfcff" />
             </g>
           </g>
           <path
@@ -122,18 +114,14 @@ export function GravityField({ rotation, isActive }: { rotation: number; isActiv
             strokeLinecap="round"
           />
           <g className="gravity-cursor" ref={cursorRef}>
-            <image href={cursorImage} x="-4" y="-3" width="32" height="32" />
+            <image {...gravityImage('cursor', cursorImage)} x="-4" y="-3" width="32" height="32" />
           </g>
         </g>
-        <circle
-          className="gravity-flare"
-          ref={flareRef}
-          cx="250"
-          cy="230"
-          r="110"
-          strokeWidth="5"
-          filter={`url(#${id}-bloom)`}
-        />
+        <g className="gravity-flare" ref={flareRef}>
+          <ellipse rx="23" ry="48" fill={`url(#${id}-light)`} opacity="0.8" />
+          <circle r="17" fill={`url(#${id}-light)`} />
+          <path d="M-14 -53 A107 107 0 0 1 -14 53" stroke={`url(#${id}-impact)`} strokeWidth="2" />
+        </g>
       </svg>
       <p className="gravity-hint" aria-hidden="true">
         Поднеси курсор к чёрной дыре
